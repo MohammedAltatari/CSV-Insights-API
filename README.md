@@ -8,6 +8,12 @@ The service runs inside a Docker container, so it behaves the same on any machin
 
 ---
 
+## Production URL
+
+http://13.63.239.17:8000/docs
+
+---
+
 ## Features
 
 | Endpoint | Method | Description |
@@ -123,6 +129,38 @@ Stop and remove it:
 
 ```bash
 docker compose down
+```
+
+---
+
+## Deploy on a VPS
+
+### 1. Install Git and Docker
+
+```bash
+sudo apt update
+sudo apt install -y git docker.io
+sudo usermod -aG docker ubuntu
+newgrp docker
+```
+
+### 2. Clone the repository
+
+```bash
+git clone https://github.com/MohammedAltatari/CSV-Insights-API.git
+cd CSV-Insights-API
+```
+
+### 3. Build the image
+
+```bash
+docker build -t csv-insights-api .
+```
+
+### 4. Run the container
+
+```bash
+docker run -d --name csv-insights-api --restart unless-stopped -p 8000:8000 csv-insights-api
 ```
 
 ---

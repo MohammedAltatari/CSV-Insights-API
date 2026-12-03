@@ -41,3 +41,18 @@ I also added a `.dockerignore` so `.venv/`, `.git/`, caches and docs are not sen
 | --- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | Column `quantity` was detected as `float64` instead of `int64` | pandas stores missing values as `NaN` (a float), so the whole column becomes float | Expected behaviour - documented so the API output is not misread                                                                                                  |
 | 2   | First `docker build` took ~20 minutes                          | Slow network: pulling `python:3.13-slim` (~743s) and `pip install` (~398s)         | Expected for the first build only - `requirements.txt` is copied and installed before the source code, so the second build reused the cached layers and took 2.3s |
+
+---
+
+## Assignment 3 - Deploying to a VPS
+
+**Final setup:** AWS EC2 (Free plan, US$100 credits for 6 months), `t3.micro`, Ubuntu Server 26.04 LTS, region `eu-north-1`. Production URL: http://13.63.239.17:8000/docs
+
+| #   | Challenge | How I overcame it |
+| --- | --------- | ----------------- |
+| 1   | The recommended provider (run.claw.cloud) did not open (`DNS_PROBE_FINISHED_NXDOMAIN`) | The service was shut down on 11 May 2026, so I looked for another VPS provider |
+| 2   | Oracle Cloud Free Tier does not accept virtual or prepaid cards, and I only have a virtual card | I did not continue with Oracle |
+| 3   | Azure for Students verified my student status, but the final sign-up said I was not eligible | I moved to AWS, which accepted my card and gave me the Free plan |
+| 4   | Docker was not installed on the server (`Command 'docker' not found`) | Installed it with `sudo apt install -y docker.io`, then added the `ubuntu` user to the `docker` group so Docker runs without `sudo` |
+| 5   | Running the container with `-it`, as in Assignment 2, stops it when the browser terminal is closed | Ran it with `-d --restart unless-stopped`, so it keeps running in the background and starts again after a reboot |
+| 6   | The API port is closed by default on EC2 | Added an inbound security group rule for TCP port `8000` from anywhere |
